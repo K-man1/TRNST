@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>TRNST — Log Trip</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="phone">
+  <div class="content">
+
+    <div class="header">
+      <div class="logo">TRNST</div>
+      <div class="header-right">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle light/dark mode" title="Toggle theme">
+          <span class="theme-icon sun" aria-hidden="true">☀️</span>
+          <span class="theme-icon moon" aria-hidden="true">🌙</span>
+        </button>
+        <div class="user-badge">
+        <div class="avatar">JK</div>
+        <span class="username">@jkline</span>
+      </div>
+      </div>
+    </div>
+
+    <!-- LOG TAB CONTENT -->
+    <section id="screen-log">
+      <!-- Stats -->
+      <div class="stats-bar">
+        <div class="stat">
+          <div class="stat-val accent" id="total-pts">1,240</div>
+          <div class="stat-label">This Week</div>
+        </div>
+        <div class="divider"></div>
+        <div class="stat">
+          <div class="stat-val" id="stations-claimed">47</div>
+          <div class="stat-label">Stations</div>
+        </div>
+        <div class="divider"></div>
+        <div class="stat">
+          <div class="stat-val">#12</div>
+          <div class="stat-label">NYC Rank</div>
+        </div>
+      </div>
+
+      <!-- Log trip -->
+      <div class="section-label">Log a trip</div>
+
+      <div class="trip-card">
+      <div class="trip-card-header">
+        <div class="dot"></div>
+        <span>New Trip</span>
+      </div>
+
+      <!-- Line selector -->
+      <div class="field">
+        <div class="field-label">Select Line</div>
+        <div class="line-grid" id="line-grid">
+          <div class="line-pill l-1" data-line="1">1</div>
+          <div class="line-pill l-2" data-line="2">2</div>
+          <div class="line-pill l-3" data-line="3">3</div>
+          <div class="line-pill l-4" data-line="4">4</div>
+          <div class="line-pill l-5" data-line="5">5</div>
+          <div class="line-pill l-6" data-line="6">6</div>
+          <div class="line-pill l-7" data-line="7">7</div>
+          <div class="line-pill l-A" data-line="A">A</div>
+          <div class="line-pill l-C" data-line="C">C</div>
+          <div class="line-pill l-E" data-line="E">E</div>
+          <div class="line-pill l-B" data-line="B">B</div>
+          <div class="line-pill l-D" data-line="D">D</div>
+          <div class="line-pill l-F" data-line="F">F</div>
+          <div class="line-pill l-M" data-line="M">M</div>
+          <div class="line-pill l-G" data-line="G">G</div>
+          <div class="line-pill l-J" data-line="J">J</div>
+          <div class="line-pill l-L" data-line="L">L</div>
+          <div class="line-pill l-N" data-line="N">N</div>
+          <div class="line-pill l-Q" data-line="Q">Q</div>
+          <div class="line-pill l-R" data-line="R">R</div>
+        </div>
+      </div>
+
+      <!-- Start station -->
+      <div class="field" id="start-field" style="display:none">
+        <div class="field-label">From</div>
+        <select class="station-select" id="start-select">
+          <option value="">Select start station</option>
+        </select>
+      </div>
+
+      <!-- End station -->
+      <div class="field" id="end-field" style="display:none">
+        <div class="field-label">To</div>
+        <select class="station-select" id="end-select">
+          <option value="">Select end station</option>
+        </select>
+      </div>
+      </div>
+
+      <!-- Route preview -->
+      <div class="route-preview" id="route-preview">
+        <div class="route-header">
+          <span class="route-title">Stations Claimed</span>
+          <span class="points-badge" id="preview-pts">0 PTS</span>
+        </div>
+        <div class="stations-list" id="stations-list"></div>
+      </div>
+
+      <!-- Log button -->
+      <button class="log-btn" id="log-btn">Log Trip</button>
+
+      <!-- Recent trips -->
+      <div class="section-label">Recent Trips</div>
+      <div class="trips-section" id="recent-trips">
+      <div class="trip-row" style="animation-delay:0.05s">
+        <div class="trip-line-dot l-F">F</div>
+        <div class="trip-info">
+          <div class="trip-route">Jay St → 57th St</div>
+          <div class="trip-meta">8 stations · Today 8:42am</div>
+        </div>
+        <div class="trip-pts">+8</div>
+      </div>
+      <div class="trip-row" style="animation-delay:0.1s">
+        <div class="trip-line-dot l-L">L</div>
+        <div class="trip-info">
+          <div class="trip-route">Canarsie → 8th Ave</div>
+          <div class="trip-meta">24 stations · Yesterday 6:15pm</div>
+        </div>
+        <div class="trip-pts">+24</div>
+      </div>
+      <div class="trip-row" style="animation-delay:0.15s">
+        <div class="trip-line-dot l-A">A</div>
+        <div class="trip-info">
+          <div class="trip-route">Fulton St → 59th St</div>
+          <div class="trip-meta">6 stations · Yesterday 9:01am</div>
+        </div>
+        <div class="trip-pts">+6</div>
+      </div>
+      </div>
+    </section>
+
+    <!-- MAP TAB CONTENT -->
+    <section id="screen-map" class="screen-map" style="display:none">
+      <div class="section-label">Network map</div>
+
+      <div class="trip-card map-card">
+        <div class="trip-card-header">
+          <div class="dot"></div>
+          <span>NYC subway lines</span>
+        </div>
+        <div class="field">
+          <div class="field-label">Your footprint</div>
+          <p class="map-copy">
+            See which lines you ride the most. A future version of TRNST will visualize your real trips on an actual map.
+          </p>
+        </div>
+        <div class="field">
+          <div class="field-label">Map preview</div>
+          <div class="map-view" id="gmaps"></div>
+        </div>
+        <div class="field">
+          <div class="field-label">Lines in game</div>
+          <div class="map-lines-grid">
+            <span class="map-line-pill l-1">1</span>
+            <span class="map-line-pill l-2">2</span>
+            <span class="map-line-pill l-3">3</span>
+            <span class="map-line-pill l-4">4</span>
+            <span class="map-line-pill l-5">5</span>
+            <span class="map-line-pill l-6">6</span>
+            <span class="map-line-pill l-7">7</span>
+            <span class="map-line-pill l-A">A</span>
+            <span class="map-line-pill l-C">C</span>
+            <span class="map-line-pill l-E">E</span>
+            <span class="map-line-pill l-B">B</span>
+            <span class="map-line-pill l-D">D</span>
+            <span class="map-line-pill l-F">F</span>
+            <span class="map-line-pill l-M">M</span>
+            <span class="map-line-pill l-G">G</span>
+            <span class="map-line-pill l-J">J</span>
+            <span class="map-line-pill l-L">L</span>
+            <span class="map-line-pill l-N">N</span>
+            <span class="map-line-pill l-Q">Q</span>
+            <span class="map-line-pill l-R">R</span>
+            <span class="map-line-pill l-S">S</span>
+            <span class="map-line-pill l-W">W</span>
+            <span class="map-line-pill l-Z">Z</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<!-- Success overlay -->
+<div class="success-overlay" id="success-overlay">
+  <div class="success-card">
+    <div class="success-icon">🚇</div>
+    <div class="success-label">Points Earned</div>
+    <div class="success-pts" id="success-pts">0</div>
+    <div class="success-stations" id="success-stations"></div>
+    <button class="dismiss-btn" onclick="dismiss()">Nice</button>
+  </div>
+</div>
+
+<!-- Nav -->
+<nav class="nav">
+  <div class="nav-item active" data-tab="log">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
+    </svg>
+    <span class="nav-label">Log</span>
+  </div>
+  <div class="nav-item" data-tab="map">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+    </svg>
+    <span class="nav-label">Map</span>
+  </div>
+  <div class="nav-item" data-tab="ranks">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>
+    </svg>
+    <span class="nav-label">Ranks</span>
+  </div>
+  <div class="nav-item" data-tab="profile">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+    </svg>
+    <span class="nav-label">Profile</span>
+  </div>
+</nav>
+
+<script src="script.js"></script>
+</body>
+</html>
